@@ -146,9 +146,7 @@ hr{border-color:#333}
 <h3>إدارة المنتجات 🍕</h3>
 <button class="btn" onclick="openProductForm()">+ إضافة منتج</button>
 </div>
-
 <div class="category-filters" id="productFilters"></div>
-
 <div id="productForm" class="card formbox" style="display:none;margin-bottom:20px">
 <h3 id="formTitle">إضافة منتج جديد</h3>
 <input id="pName" placeholder="اسم المنتج">
@@ -161,7 +159,6 @@ hr{border-color:#333}
 <button class="btn" onclick="saveProduct()">حفظ المنتج</button>
 <button class="btn2" onclick="closeProductForm()">إلغاء</button>
 </div>
-
 <div class="productgrid" id="productList"></div>
 </section>
 
@@ -309,23 +306,13 @@ $('sidebar').classList.toggle('open');
 function showPage(id,button){
 document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
 $(id).classList.add('active');
-
 document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
 if(button)button.classList.add('active');
-
 const titles={
-home:'الرئيسية',
-products:'إدارة المنتجات',
-categories:'إدارة الأقسام',
-orders:'الطلبات',
-customers:'العملاء',
-offers:'العروض والخصومات',
-branches:'الفروع والتوصيل',
-reviews:'التقييمات',
-reports:'التقارير',
-settings:'إعدادات المطعم'
+home:'الرئيسية',products:'إدارة المنتجات',categories:'إدارة الأقسام',
+orders:'الطلبات',customers:'العملاء',offers:'العروض والخصومات',
+branches:'الفروع والتوصيل',reviews:'التقييمات',reports:'التقارير',settings:'إعدادات المطعم'
 };
-
 $('pageTitle').textContent=titles[id]||'الرئيسية';
 $('sidebar').classList.remove('open');
 }
@@ -343,344 +330,129 @@ orders=getData('pizza_orders',[]);
 customers=getData('pizza_customers',[]);
 offers=getData('pizza_offers',[]);
 branches=getData('pizza_branches',[]);
-
 const sales=orders.reduce((sum,o)=>sum+Number(o.total||0),0);
-
 $('statProducts').textContent=products.length;
 $('statOrders').textContent=orders.length;
 $('statCustomers').textContent=customers.length;
 $('statSales').textContent=sales.toLocaleString('en-US');
-
 $('rProducts').textContent=products.length;
 $('rOrders').textContent=orders.length;
 $('rCustomers').textContent=customers.length;
 $('rSales').textContent=sales;
-
 $('recentOrders').innerHTML=orders.slice(-5).reverse().map(o=>`
-<tr>
-<td>${esc(o.id)}</td>
-<td>${esc(o.name)}</td>
-<td>${Number(o.total||0)} ج</td>
-<td><span class="badge">${esc(o.status||'جديد')}</span></td>
-</tr>
+<tr><td>${esc(o.id)}</td><td>${esc(o.name)}</td><td>${Number(o.total||0)} ج</td><td><span class="badge">${esc(o.status||'جديد')}</span></td></tr>
 `).join('')||'<tr><td colspan="4">لا توجد طلبات مسجلة</td></tr>';
-
-renderProducts();
-renderCategories();
-renderOrders();
-renderCustomers();
-renderOffers();
-renderBranches();
-fillCategories();
+renderProducts();renderCategories();renderOrders();renderCustomers();renderOffers();renderBranches();fillCategories();
 }
 
 function fillCategories(){
-$('pCategory').innerHTML=categories.map(c=>
-`<option value="${esc(c)}">${esc(c)}</option>`
-).join('');
+$('pCategory').innerHTML=categories.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
 }
-
-function filterProducts(category){
-selectedCategory=category;
-renderProducts();
-}
-
+function filterProducts(category){selectedCategory=category;renderProducts();}
 function renderProducts(){
 const filters=['الكل',...categories];
-
 $('productFilters').innerHTML=filters.map(c=>`
-<button class="${selectedCategory===c?'active':''}" onclick="filterProducts('${esc(c).replace(/'/g,"&#39;")}')">
-${esc(c)}
-</button>
+<button class="${selectedCategory===c?'active':''}" onclick="filterProducts('${esc(c).replace(/'/g,"&#39;")}')">${esc(c)}</button>
 `).join('');
-
-const shown=selectedCategory==='الكل'
-?products
-:products.filter(p=>p.category===selectedCategory);
-
+const shown=selectedCategory==='الكل'?products:products.filter(p=>p.category===selectedCategory);
 $('productList').innerHTML=shown.map(p=>{
 const i=products.indexOf(p);
 return `
 <div class="card product">
 <img src="${esc(p.image||'')}" alt="صورة المنتج">
-<h4>${esc(p.name)}</h4>
-<p>${esc(p.category)}</p>
-<p>${esc(p.desc)}</p>
+<h4>${esc(p.name)}</h4><p>${esc(p.category)}</p><p>${esc(p.desc)}</p>
 <div class="price">${Number(p.price)} جنيه</div>
-<div class="actions">
-<button class="btn2" onclick="openProductForm(${i})">تعديل</button>
-<button class="btn2 danger" onclick="deleteProduct(${i})">حذف</button>
-</div>
+<div class="actions"><button class="btn2" onclick="openProductForm(${i})">تعديل</button><button class="btn2 danger" onclick="deleteProduct(${i})">حذف</button></div>
 </div>`;
 }).join('')||'<div class="empty">لا توجد منتجات في هذا القسم.</div>';
 }
-
 function openProductForm(index=-1){
-editing=index;
-selectedImage=index>=0?products[index].image||'':'';
-
+editing=index;selectedImage=index>=0?products[index].image||'':'';
 $('productForm').style.display='block';
 $('formTitle').textContent=index<0?'إضافة منتج جديد':'تعديل المنتج';
 $('pName').value=index>=0?products[index].name:'';
 $('pPrice').value=index>=0?products[index].price:'';
 $('pDesc').value=index>=0?products[index].desc:'';
-$('pImage').value='';
-
-fillCategories();
-
+$('pImage').value='';fillCategories();
 if(index>=0)$('pCategory').value=products[index].category;
-
 $('productForm').scrollIntoView({behavior:'smooth'});
 }
-
-function closeProductForm(){
-$('productForm').style.display='none';
-editing=-1;
-selectedImage='';
-}
-
+function closeProductForm(){$('productForm').style.display='none';editing=-1;selectedImage='';}
 $('pImage').addEventListener('change',e=>{
-const file=e.target.files[0];
-if(!file)return;
-
-if(file.size>1500000){
-alert('اختر صورة أصغر من 1.5 ميجابايت');
-e.target.value='';
-return;
-}
-
-const reader=new FileReader();
-reader.onload=()=>{selectedImage=reader.result;};
-reader.readAsDataURL(file);
+const file=e.target.files[0];if(!file)return;
+if(file.size>1500000){alert('اختر صورة أصغر من 1.5 ميجابايت');e.target.value='';return;}
+const reader=new FileReader();reader.onload=()=>{selectedImage=reader.result;};reader.readAsDataURL(file);
 });
-
 function saveProduct(){
-const name=$('pName').value.trim();
-const price=Number($('pPrice').value);
-
-if(!name||price<=0){
-alert('اكتب اسم المنتج والسعر بشكل صحيح');
-return;
+const name=$('pName').value.trim(),price=Number($('pPrice').value);
+if(!name||price<=0){alert('اكتب اسم المنتج والسعر بشكل صحيح');return;}
+if(!selectedImage&&editing<0){alert('اختر صورة للمنتج');return;}
+const item={name,price,category:$('pCategory').value,desc:$('pDesc').value.trim(),image:selectedImage};
+if(editing>=0)products[editing]=item;else products.push(item);
+saveData('pizza_products',products);closeProductForm();refresh();alert('تم حفظ المنتج بنجاح');
 }
-
-if(!selectedImage&&editing<0){
-alert('اختر صورة للمنتج');
-return;
-}
-
-const item={
-name,
-price,
-category:$('pCategory').value,
-desc:$('pDesc').value.trim(),
-image:selectedImage
-};
-
-if(editing>=0)products[editing]=item;
-else products.push(item);
-
-saveData('pizza_products',products);
-closeProductForm();
-refresh();
-alert('تم حفظ المنتج بنجاح');
-}
-
-function deleteProduct(index){
-if(confirm('هل تريد حذف المنتج؟')){
-products.splice(index,1);
-saveData('pizza_products',products);
-refresh();
-}
-}
-
+function deleteProduct(index){if(confirm('هل تريد حذف المنتج؟')){products.splice(index,1);saveData('pizza_products',products);refresh();}}
 function addCategory(){
-const name=$('catName').value.trim();
-if(!name)return;
-
-if(categories.includes(name)){
-alert('القسم موجود بالفعل');
-return;
+const name=$('catName').value.trim();if(!name)return;
+if(categories.includes(name)){alert('القسم موجود بالفعل');return;}
+categories.push(name);saveData('pizza_categories',categories);$('catName').value='';refresh();
 }
-
-categories.push(name);
-saveData('pizza_categories',categories);
-$('catName').value='';
-refresh();
-}
-
 function renderCategories(){
 $('categoryList').innerHTML=categories.map((c,i)=>`
-<p style="display:flex;justify-content:space-between;align-items:center">
-<span>📂 ${esc(c)} — ${products.filter(p=>p.category===c).length} منتج</span>
-<button class="btn2 danger" onclick="deleteCategory(${i})">حذف</button>
-</p>
+<p style="display:flex;justify-content:space-between;align-items:center"><span>📂 ${esc(c)} — ${products.filter(p=>p.category===c).length} منتج</span><button class="btn2 danger" onclick="deleteCategory(${i})">حذف</button></p>
 `).join('')||'لا توجد أقسام';
 }
-
 function deleteCategory(index){
 const name=categories[index];
-if(products.some(p=>p.category===name)){
-alert('لا يمكن حذف قسم يحتوي على منتجات. انقل المنتجات إلى قسم آخر أولًا.');
-return;
+if(products.some(p=>p.category===name)){alert('لا يمكن حذف قسم يحتوي على منتجات. انقل المنتجات إلى قسم آخر أولًا.');return;}
+if(confirm('هل تريد حذف القسم؟')){categories.splice(index,1);saveData('pizza_categories',categories);if(selectedCategory===name)selectedCategory='الكل';refresh();}
 }
-if(confirm('هل تريد حذف القسم؟')){
-categories.splice(index,1);
-saveData('pizza_categories',categories);
-if(selectedCategory===name)selectedCategory='الكل';
-refresh();
-}
-}
-
 function renderOrders(){
 $('ordersList').innerHTML=orders.map((o,i)=>`
-<tr>
-<td>${esc(o.id)}</td>
-<td>${esc(o.name)}</td>
-<td>${esc(o.phone)}</td>
-<td>${esc(o.address)}</td>
-<td>${Number(o.total||0)} ج</td>
-<td>
-<select onchange="changeOrder(${i},this.value)">
-${['جديد','قيد التجهيز','جاهز','تم التسليم','ملغي'].map(s=>
-`<option value="${s}" ${o.status===s?'selected':''}>${s}</option>`
-).join('')}
-</select>
-</td>
-<td><button class="btn2 danger" onclick="deleteOrder(${i})">حذف</button></td>
-</tr>
+<tr><td>${esc(o.id)}</td><td>${esc(o.name)}</td><td>${esc(o.phone)}</td><td>${esc(o.address)}</td><td>${Number(o.total||0)} ج</td>
+<td><select onchange="changeOrder(${i},this.value)">${['جديد','قيد التجهيز','جاهز','تم التسليم','ملغي'].map(s=>`<option value="${s}" ${o.status===s?'selected':''}>${s}</option>`).join('')}</select></td>
+<td><button class="btn2 danger" onclick="deleteOrder(${i})">حذف</button></td></tr>
 `).join('')||'<tr><td colspan="7">لا توجد طلبات</td></tr>';
 }
-
-function changeOrder(index,status){
-orders[index].status=status;
-saveData('pizza_orders',orders);
-refresh();
-}
-
-function deleteOrder(index){
-if(confirm('هل تريد حذف الطلب؟')){
-orders.splice(index,1);
-saveData('pizza_orders',orders);
-refresh();
-}
-}
-
+function changeOrder(index,status){orders[index].status=status;saveData('pizza_orders',orders);refresh();}
+function deleteOrder(index){if(confirm('هل تريد حذف الطلب؟')){orders.splice(index,1);saveData('pizza_orders',orders);refresh();}}
 function renderCustomers(){
-$('customerList').innerHTML=customers.map(c=>`
-<tr>
-<td>${esc(c.name)}</td>
-<td>${esc(c.phone)}</td>
-<td>${Number(c.count||0)}</td>
-</tr>
-`).join('')||'<tr><td colspan="3">لا توجد بيانات عملاء</td></tr>';
+$('customerList').innerHTML=customers.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.phone)}</td><td>${Number(c.count||0)}</td></tr>`).join('')||'<tr><td colspan="3">لا توجد بيانات عملاء</td></tr>';
 }
-
 function addOffer(){
-const name=$('offerName').value.trim();
-const code=$('offerCode').value.trim();
-const value=Number($('offerValue').value);
-
-if(!name||!code||value<=0||value>100){
-alert('أدخل بيانات العرض بشكل صحيح');
-return;
+const name=$('offerName').value.trim(),code=$('offerCode').value.trim(),value=Number($('offerValue').value);
+if(!name||!code||value<=0||value>100){alert('أدخل بيانات العرض بشكل صحيح');return;}
+offers.push({name,code,value});saveData('pizza_offers',offers);$('offerName').value='';$('offerCode').value='';$('offerValue').value='';refresh();
 }
-
-offers.push({name,code,value});
-saveData('pizza_offers',offers);
-$('offerName').value='';
-$('offerCode').value='';
-$('offerValue').value='';
-refresh();
-}
-
 function renderOffers(){
-$('offerList').innerHTML=offers.map((o,i)=>`
-<p>
-🎁 ${esc(o.name)} — الكود: ${esc(o.code)} — خصم ${Number(o.value)}%
-<button class="btn2 danger" onclick="deleteOffer(${i})">حذف</button>
-</p>
-`).join('')||'لا توجد عروض';
+$('offerList').innerHTML=offers.map((o,i)=>`<p>🎁 ${esc(o.name)} — الكود: ${esc(o.code)} — خصم ${Number(o.value)}% <button class="btn2 danger" onclick="deleteOffer(${i})">حذف</button></p>`).join('')||'لا توجد عروض';
 }
-
-function deleteOffer(index){
-offers.splice(index,1);
-saveData('pizza_offers',offers);
-refresh();
-}
-
+function deleteOffer(index){offers.splice(index,1);saveData('pizza_offers',offers);refresh();}
 function addBranch(){
-const name=$('branchName').value.trim();
-const address=$('branchAddress').value.trim();
-const phone=$('branchPhone').value.trim();
-const fee=Number($('deliveryFee').value);
-
-if(!name||!address){
-alert('أدخل اسم الفرع والعنوان');
-return;
+const name=$('branchName').value.trim(),address=$('branchAddress').value.trim(),phone=$('branchPhone').value.trim(),fee=Number($('deliveryFee').value);
+if(!name||!address){alert('أدخل اسم الفرع والعنوان');return;}
+branches.push({name,address,phone,fee});saveData('pizza_branches',branches);
+$('branchName').value='';$('branchAddress').value='';$('branchPhone').value='';$('deliveryFee').value='';refresh();
 }
-
-branches.push({name,address,phone,fee});
-saveData('pizza_branches',branches);
-
-$('branchName').value='';
-$('branchAddress').value='';
-$('branchPhone').value='';
-$('deliveryFee').value='';
-refresh();
-}
-
 function renderBranches(){
-$('branchList').innerHTML=branches.map((b,i)=>`
-<p>
-📍 <b>${esc(b.name)}</b><br>
-${esc(b.address)}<br>
-${esc(b.phone)} — التوصيل: ${Number(b.fee)} جنيه
-<button class="btn2 danger" onclick="deleteBranch(${i})">حذف</button>
-</p>
-`).join('')||'لم تتم إضافة فروع';
+$('branchList').innerHTML=branches.map((b,i)=>`<p>📍 <b>${esc(b.name)}</b><br>${esc(b.address)}<br>${esc(b.phone)} — التوصيل: ${Number(b.fee)} جنيه <button class="btn2 danger" onclick="deleteBranch(${i})">حذف</button></p>`).join('')||'لم تتم إضافة فروع';
 }
-
-function deleteBranch(index){
-branches.splice(index,1);
-saveData('pizza_branches',branches);
-refresh();
-}
-
+function deleteBranch(index){branches.splice(index,1);saveData('pizza_branches',branches);refresh();}
 function saveSettings(){
-saveData('pizza_settings',{
-name:$('shopName').value,
-phone:$('shopPhone').value,
-hours:$('shopHours').value,
-minimum:$('minimum').value
-});
+saveData('pizza_settings',{name:$('shopName').value,phone:$('shopPhone').value,hours:$('shopHours').value,minimum:$('minimum').value});
 alert('تم حفظ الإعدادات محليًا');
 }
-
 function changePassword(){
 const newPass=$('newPassword').value;
-
-if(newPass.length<4){
-alert('كلمة المرور يجب أن تكون 4 أحرف على الأقل');
-return;
+if(newPass.length<4){alert('كلمة المرور يجب أن تكون 4 أحرف على الأقل');return;}
+password=newPass;saveData('pizza_admin_password',newPass);$('newPassword').value='';alert('تم تغيير كلمة المرور');
 }
-
-password=newPass;
-saveData('pizza_admin_password',newPass);
-$('newPassword').value='';
-alert('تم تغيير كلمة المرور');
-}
-
 function exportData(){
 const data={products,categories,orders,customers,offers,branches};
 const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
-const url=URL.createObjectURL(blob);
-const link=document.createElement('a');
-link.href=url;
-link.download='pizza-house-data.json';
-link.click();
-setTimeout(()=>URL.revokeObjectURL(url),1000);
+const url=URL.createObjectURL(blob),link=document.createElement('a');
+link.href=url;link.download='pizza-house-data.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-
 const settings=getData('pizza_settings',{});
 $('shopName').value=settings.name||'PIZZA HOUSE';
 $('shopPhone').value=settings.phone||'';
