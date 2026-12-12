@@ -1,0 +1,4 @@
+{
+"name":"PIZZA HOUSE","short_name":"Pizza House","description":"اطلب البيتزا المفضلة من PIZZA HOUSE","lang":"ar","dir":"rtl","start_url":"./","scope":"./","display":"standalone","background_color":"#100b09","theme_color":"#100b09",
+"icons":[{"src":"./icons/pizza-house.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
