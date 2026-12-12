@@ -1,463 +1,205 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PIZZA HOUSE PRO</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIZZA HOUSE PRO | لوحة الإدارة</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#101010;--panel:#191919;--gold:#ffb52e;--orange:#ff681f;--text:#fff;--muted:#aaa;--border:#303030}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Cairo,sans-serif}
-button,input,select,textarea{font-family:inherit}
-button{cursor:pointer;border:0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Cairo,sans-serif}button,input,select,textarea{font-family:inherit}button{cursor:pointer;border:0}
 .login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at top,#40200d,#101010 65%)}
-.loginbox{width:min(420px,100%);background:#191919;padding:30px;border:1px solid #68401c;border-radius:25px;text-align:center;box-shadow:0 20px 70px #000}
-.logo{font:900 28px Montserrat;color:var(--gold);letter-spacing:2px}
-.logo span{color:var(--orange)}
-.loginbox p{color:var(--muted)}
-input,select,textarea{width:100%;padding:13px;border:1px solid var(--border);border-radius:11px;background:#101010;color:white;outline:none;margin:7px 0}
-input:focus,select:focus,textarea:focus{border-color:var(--gold)}
-.btn{padding:11px 18px;border-radius:10px;background:linear-gradient(120deg,var(--gold),var(--orange));color:#17110a;font-weight:900}
-.btn2{padding:10px 15px;border-radius:10px;background:#292929;color:white;border:1px solid #444}
-.danger{background:#55221e;color:#ffb5a9}
-.app{display:none;min-height:100vh}
-.sidebar{position:fixed;right:0;top:0;bottom:0;width:245px;background:#171717;border-left:1px solid var(--border);padding:20px;overflow:auto;z-index:10;transition:.25s}
-.brand{padding:10px 5px 25px;border-bottom:1px solid var(--border);margin-bottom:18px}
-.brand small{display:block;color:#999;margin-top:7px}
-.nav{display:flex;flex-direction:column;gap:7px}
-.nav button{background:transparent;color:#bbb;text-align:right;padding:12px;border-radius:10px;font-size:14px}
-.nav button:hover,.nav button.active{background:#382716;color:var(--gold)}
-.main{margin-right:245px;padding:25px;max-width:1600px}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:25px}
-.topbar h2{margin:0;font-size:22px}
-.page{display:none}.page.active{display:block}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:17px;padding:18px}
-.stat small{color:var(--muted)}
-.stat strong{display:block;font-size:27px;color:var(--gold);margin-top:8px}
-.stat span{font-size:12px;color:#aaa}
-.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:20px 0 15px}
-.sectionhead h3{margin:0}
-.tablewrap{overflow:auto;background:var(--panel);border:1px solid var(--border);border-radius:15px}
-table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{padding:13px;text-align:right;border-bottom:1px solid var(--border);font-size:13px}
-th{color:var(--gold);background:#202020}
-.badge{padding:5px 9px;border-radius:20px;background:#382716;color:var(--gold);font-size:11px}
-.productgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-.product img{width:100%;height:145px;object-fit:cover;border-radius:12px;background:#333}
-.product h4{margin:10px 0 4px}
-.product p{color:#aaa;margin:0 0 10px;font-size:13px}
-.product .price{color:var(--gold);font-weight:bold}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
-.actions button{font-size:12px;padding:8px 10px;border-radius:8px}
-.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.formbox{max-width:750px}
-.empty{text-align:center;color:#999;padding:30px}
-.menu-toggle{display:none}
-.category-filters{display:flex;gap:9px;overflow-x:auto;padding:12px 0 20px}
-.category-filters button{white-space:nowrap;padding:10px 19px;border-radius:25px;background:#222;border:1px solid #444;color:white}
-.category-filters button.active{background:linear-gradient(120deg,var(--gold),var(--orange));color:#17110a;font-weight:900;border-color:transparent}
-.category-title{color:var(--gold);margin:10px 0}
-hr{border-color:#333}
-@media(max-width:900px){
-.sidebar{width:210px}.main{margin-right:210px}
-.grid{grid-template-columns:repeat(2,1fr)}
-.productgrid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:650px){
-.sidebar{width:270px;transform:translateX(100%)}
-.sidebar.open{transform:translateX(0)}
-.main{margin:0;padding:15px}
-.menu-toggle{display:inline-block}
-.topbar h2{font-size:18px}
-.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.card{padding:13px}
-.stat strong{font-size:22px}
-.productgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.formgrid{grid-template-columns:1fr}
-}
+.loginbox{width:min(430px,100%);background:#191919;padding:28px;border:1px solid #68401c;border-radius:25px;text-align:center;box-shadow:0 20px 70px #000}
+.logo{font:900 27px Montserrat;color:var(--gold);letter-spacing:2px}.logo span{color:var(--orange)}.loginbox p{color:var(--muted)}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:#101010;color:white;outline:none;margin:6px 0}input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+.btn{padding:10px 17px;border-radius:10px;background:linear-gradient(120deg,var(--gold),var(--orange));color:#17110a;font-weight:900}.btn2{padding:9px 14px;border-radius:10px;background:#292929;color:white;border:1px solid #444}.danger{background:#55221e;color:#ffb5a9}
+.app{display:none;min-height:100vh}.sidebar{position:fixed;right:0;top:0;bottom:0;width:240px;background:#171717;border-left:1px solid var(--border);padding:18px;overflow:auto;z-index:10}
+.brand{padding:10px 5px 22px;border-bottom:1px solid var(--border);margin-bottom:15px}.brand small{display:block;color:#999;margin-top:7px}.nav{display:flex;flex-direction:column;gap:6px}
+.nav button{background:transparent;color:#bbb;text-align:right;padding:11px;border-radius:10px;font-size:14px}.nav button:hover,.nav button.active{background:#382716;color:var(--gold)}
+.main{margin-right:240px;padding:24px;max-width:1600px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.topbar h2{margin:0;font-size:22px}
+.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px}
+.stat small{color:var(--muted)}.stat strong{display:block;font-size:26px;color:var(--gold);margin-top:7px}.stat span{font-size:12px;color:#aaa}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 13px}.sectionhead h3{margin:0}
+.tablewrap{overflow:auto;background:var(--panel);border:1px solid var(--border);border-radius:14px}table{width:100%;border-collapse:collapse;min-width:680px}th,td{padding:12px;text-align:right;border-bottom:1px solid var(--border);font-size:13px}th{color:var(--gold);background:#202020}
+.badge{padding:5px 9px;border-radius:20px;background:#382716;color:var(--gold);font-size:11px}.productgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.product img{width:100%;height:145px;object-fit:cover;border-radius:11px;background:#333}.product h4{margin:9px 0 3px}.product p{color:#aaa;margin:0 0 8px;font-size:13px}.price{color:var(--gold);font-weight:bold}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.actions button{font-size:12px;padding:7px 10px;border-radius:8px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.formbox{max-width:760px}.empty{text-align:center;color:#999;padding:28px}.menu-toggle{display:none}.muted{color:#aaa;font-size:13px}
+#notice{position:fixed;bottom:16px;left:16px;z-index:50;display:none;background:#262016;border:1px solid #76511c;color:#ffe0a3;padding:12px 16px;border-radius:12px;max-width:min(92vw,440px)}
+@media(max-width:900px){.sidebar{width:210px}.main{margin-right:210px}.grid{grid-template-columns:repeat(2,1fr)}.productgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.sidebar{width:270px;transform:translateX(100%);transition:.25s}.sidebar.open{transform:translateX(0)}.main{margin:0;padding:14px}.menu-toggle{display:inline-block}.topbar h2{font-size:18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card{padding:12px}.stat strong{font-size:21px}.productgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.formgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-
 <div class="login" id="login">
-<div class="loginbox">
-<div class="logo">PIZZA <span>HOUSE</span></div>
-<p>لوحة الإدارة والتحكم الكاملة</p>
-<input id="password" type="password" placeholder="كلمة مرور المالك">
-<button class="btn" style="width:100%" onclick="login()">دخول لوحة التحكم</button>
-<p id="loginError" style="color:#ff6b50"></p>
+ <div class="loginbox">
+  <div class="logo">PIZZA <span>HOUSE</span></div><p>لوحة الإدارة المرتبطة بقاعدة البيانات</p>
+  <input id="email" type="email" autocomplete="username" placeholder="البريد الإلكتروني للأدمن">
+  <input id="password" type="password" autocomplete="current-password" placeholder="كلمة مرور حساب الأدمن">
+  <button class="btn" style="width:100%" id="loginBtn" onclick="login()">دخول لوحة التحكم</button>
+  <p id="loginError" style="color:#ff806c"></p>
+  <p class="muted">استخدم حساب الأدمن المسجل في Supabase.</p>
+ </div>
 </div>
-</div>
-
 <div class="app" id="app">
-<aside class="sidebar" id="sidebar">
-<div class="brand">
-<div class="logo">PIZZA <span>HOUSE</span></div>
-<small>PRO ADMIN PANEL</small>
+ <aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="logo">PIZZA <span>HOUSE</span></div><small>PRO ADMIN • DATABASE</small></div>
+  <div class="nav">
+   <button class="active" onclick="showPage('home',this)">🏠 الرئيسية</button>
+   <button onclick="showPage('products',this)">🍕 المنتجات</button>
+   <button onclick="showPage('categories',this)">📂 الأقسام</button>
+   <button onclick="showPage('orders',this)">🛒 الطلبات</button>
+   <button onclick="showPage('customers',this)">👥 العملاء</button>
+   <button onclick="showPage('offers',this)">🎁 العروض والخصومات</button>
+   <button onclick="showPage('branches',this)">📍 الفروع والتوصيل</button>
+   <button onclick="showPage('reviews',this)">⭐ التقييمات</button>
+   <button onclick="showPage('reports',this)">📊 التقارير</button>
+   <button onclick="showPage('settings',this)">⚙️ إعدادات المطعم</button>
+  </div>
+  <button class="btn2" style="width:100%;margin-top:22px" onclick="logout()">تسجيل الخروج</button>
+ </aside>
+ <main class="main">
+  <header class="topbar"><div style="display:flex;align-items:center;gap:10px"><button class="btn2 menu-toggle" onclick="toggleMenu()">☰</button><h2 id="pageTitle">الرئيسية</h2></div><span class="badge">● متصل بقاعدة البيانات</span></header>
+  <section class="page active" id="home">
+   <div class="grid">
+    <div class="card stat"><small>إجمالي المنتجات</small><strong id="statProducts">0</strong><span>منتج</span></div>
+    <div class="card stat"><small>إجمالي الطلبات</small><strong id="statOrders">0</strong><span>طلب</span></div>
+    <div class="card stat"><small>العملاء</small><strong id="statCustomers">0</strong><span>عميل</span></div>
+    <div class="card stat"><small>إجمالي المبيعات</small><strong id="statSales">0</strong><span>جنيه مصري</span></div>
+   </div>
+   <div class="sectionhead"><h3>آخر الطلبات</h3><button class="btn2" onclick="showPage('orders')">كل الطلبات</button></div>
+   <div class="tablewrap"><table><thead><tr><th>رقم الطلب</th><th>العميل</th><th>الهاتف</th><th>الإجمالي</th><th>الحالة</th></tr></thead><tbody id="recentOrders"></tbody></table></div>
+  </section>
+  <section class="page" id="products">
+   <div class="sectionhead"><h3>إدارة المنتجات 🍕</h3><button class="btn" onclick="openProductForm()">+ إضافة منتج</button></div>
+   <div id="productForm" class="card formbox" style="display:none;margin-bottom:16px">
+    <h3 id="formTitle">إضافة منتج</h3><input id="pName" placeholder="اسم المنتج">
+    <div class="formgrid"><input id="pPrice" type="number" min="0" placeholder="السعر"><select id="pCategory"></select></div>
+    <label class="muted">صورة المنتج</label><input id="pImage" type="file" accept="image/*">
+    <input id="pImageUrl" placeholder="أو رابط صورة مباشر (اختياري)">
+    <textarea id="pDesc" placeholder="وصف المنتج"></textarea>
+    <button class="btn" onclick="saveProduct()">حفظ المنتج</button> <button class="btn2" onclick="closeProductForm()">إلغاء</button>
+   </div>
+   <div id="productList" class="productgrid"></div>
+  </section>
+  <section class="page" id="categories">
+   <div class="sectionhead"><h3>إدارة الأقسام</h3></div>
+   <div class="card formbox"><input id="catName" placeholder="اسم القسم الجديد"><button class="btn" onclick="addCategory()">إضافة القسم</button></div>
+   <div class="card" id="categoryList" style="margin-top:14px"></div>
+  </section>
+  <section class="page" id="orders">
+   <div class="sectionhead"><h3>إدارة الطلبات</h3><button class="btn2" onclick="loadAll()">تحديث البيانات</button></div>
+   <div class="tablewrap"><table><thead><tr><th>رقم</th><th>العميل</th><th>الهاتف</th><th>العنوان</th><th>التفاصيل</th><th>الإجمالي</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="ordersList"></tbody></table></div>
+  </section>
+  <section class="page" id="customers"><div class="sectionhead"><h3>إدارة العملاء</h3></div><div class="tablewrap"><table><thead><tr><th>اسم العميل</th><th>الهاتف</th><th>عدد الطلبات</th><th>إجمالي الإنفاق</th></tr></thead><tbody id="customerList"></tbody></table></div></section>
+  <section class="page" id="offers">
+   <div class="sectionhead"><h3>العروض والخصومات</h3></div>
+   <div class="card formbox"><input id="offerName" placeholder="اسم العرض"><div class="formgrid"><input id="offerCode" placeholder="كود الخصم"><input id="offerValue" type="number" min="1" max="100" placeholder="نسبة الخصم %"></div><button class="btn" onclick="addOffer()">إنشاء العرض</button></div>
+   <div class="card" id="offerList" style="margin-top:14px"></div>
+  </section>
+  <section class="page" id="branches">
+   <div class="sectionhead"><h3>الفروع والتوصيل</h3></div>
+   <div class="card formbox"><input id="branchName" placeholder="اسم الفرع"><input id="branchAddress" placeholder="عنوان الفرع"><input id="branchPhone" placeholder="رقم الهاتف"><input id="deliveryFee" type="number" min="0" placeholder="رسوم التوصيل بالجنيه"><button class="btn" onclick="addBranch()">إضافة فرع</button></div>
+   <div id="branchList" class="card" style="margin-top:14px"></div>
+  </section>
+  <section class="page" id="reviews"><div class="sectionhead"><h3>تقييمات العملاء</h3></div><div class="tablewrap"><table><thead><tr><th>العميل</th><th>التقييم</th><th>التعليق</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="reviewsList"></tbody></table></div></section>
+  <section class="page" id="reports">
+   <div class="sectionhead"><h3>التقارير والإحصائيات</h3></div>
+   <div class="grid"><div class="card stat"><small>عدد المنتجات</small><strong id="rProducts">0</strong></div><div class="card stat"><small>عدد الطلبات</small><strong id="rOrders">0</strong></div><div class="card stat"><small>المبيعات</small><strong id="rSales">0</strong></div><div class="card stat"><small>عدد العملاء</small><strong id="rCustomers">0</strong></div></div>
+   <button class="btn" style="margin-top:18px" onclick="exportData()">تصدير البيانات CSV/JSON</button>
+  </section>
+  <section class="page" id="settings">
+   <div class="sectionhead"><h3>إعدادات المطعم</h3></div>
+   <div class="card formbox"><label>اسم المطعم</label><input id="shopName" placeholder="اسم المطعم"><label>رقم واتساب الطلبات</label><input id="shopPhone" placeholder="201xxxxxxxxx"><label>مواعيد العمل</label><input id="shopHours" placeholder="من 12 ظهرًا إلى 2 صباحًا"><label>الحد الأدنى للطلب</label><input id="minimum" type="number" placeholder="الحد الأدنى"><button class="btn" onclick="saveSettings()">حفظ الإعدادات</button>
+   <hr style="border-color:#333;margin:22px 0"><label>تغيير كلمة مرور حساب الأدمن</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="كلمة المرور الجديدة"><button class="btn2" onclick="changePassword()">تغيير كلمة المرور</button></div>
+  </section>
+ </main>
 </div>
-<div class="nav">
-<button class="active" onclick="showPage('home',this)">🏠 الرئيسية</button>
-<button onclick="showPage('products',this)">🍕 المنتجات</button>
-<button onclick="showPage('categories',this)">📂 الأقسام</button>
-<button onclick="showPage('orders',this)">🛒 الطلبات</button>
-<button onclick="showPage('customers',this)">👥 العملاء</button>
-<button onclick="showPage('offers',this)">🎁 العروض والخصومات</button>
-<button onclick="showPage('branches',this)">📍 الفروع والتوصيل</button>
-<button onclick="showPage('reviews',this)">⭐ التقييمات</button>
-<button onclick="showPage('reports',this)">📊 التقارير</button>
-<button onclick="showPage('settings',this)">⚙️ إعدادات المطعم</button>
-</div>
-<button class="btn2" style="width:100%;margin-top:25px" onclick="logout()">تسجيل الخروج</button>
-</aside>
-
-<main class="main">
-<header class="topbar">
-<div style="display:flex;align-items:center;gap:12px">
-<button class="btn2 menu-toggle" onclick="toggleMenu()">☰</button>
-<h2 id="pageTitle">الرئيسية</h2>
-</div>
-<span class="badge">● النظام يعمل</span>
-</header>
-
-<section class="page active" id="home">
-<div class="grid">
-<div class="card stat"><small>إجمالي المنتجات</small><strong id="statProducts">0</strong><span>منتج مسجل</span></div>
-<div class="card stat"><small>إجمالي الطلبات</small><strong id="statOrders">0</strong><span>طلب مسجل</span></div>
-<div class="card stat"><small>العملاء</small><strong id="statCustomers">0</strong><span>عميل مسجل</span></div>
-<div class="card stat"><small>إجمالي المبيعات</small><strong id="statSales">0</strong><span>جنيه مصري</span></div>
-</div>
-<div class="sectionhead"><h3>آخر الطلبات</h3><button class="btn2" onclick="showPage('orders')">كل الطلبات</button></div>
-<div class="tablewrap">
-<table>
-<thead><tr><th>رقم الطلب</th><th>العميل</th><th>الإجمالي</th><th>الحالة</th></tr></thead>
-<tbody id="recentOrders"></tbody>
-</table>
-</div>
-<div class="card" style="margin-top:18px">
-<h3>مرحبًا بك في إدارة المطعم 👋</h3>
-<p style="color:#aaa">تحكم في المنتجات والأقسام والطلبات وإعدادات المطعم من مكان واحد.</p>
-</div>
-</section>
-
-<section class="page" id="products">
-<div class="sectionhead">
-<h3>إدارة المنتجات 🍕</h3>
-<button class="btn" onclick="openProductForm()">+ إضافة منتج</button>
-</div>
-<div class="category-filters" id="productFilters"></div>
-<div id="productForm" class="card formbox" style="display:none;margin-bottom:20px">
-<h3 id="formTitle">إضافة منتج جديد</h3>
-<input id="pName" placeholder="اسم المنتج">
-<div class="formgrid">
-<input id="pPrice" type="number" placeholder="السعر">
-<select id="pCategory"></select>
-</div>
-<input id="pImage" type="file" accept="image/*">
-<textarea id="pDesc" placeholder="وصف المنتج"></textarea>
-<button class="btn" onclick="saveProduct()">حفظ المنتج</button>
-<button class="btn2" onclick="closeProductForm()">إلغاء</button>
-</div>
-<div class="productgrid" id="productList"></div>
-</section>
-
-<section class="page" id="categories">
-<div class="sectionhead"><h3>إدارة الأقسام</h3></div>
-<div class="card formbox">
-<input id="catName" placeholder="اسم القسم الجديد">
-<button class="btn" onclick="addCategory()">إضافة القسم</button>
-</div>
-<div class="card" style="margin-top:15px" id="categoryList"></div>
-</section>
-
-<section class="page" id="orders">
-<div class="sectionhead"><h3>إدارة الطلبات</h3></div>
-<div class="tablewrap">
-<table>
-<thead><tr><th>رقم</th><th>العميل</th><th>الهاتف</th><th>العنوان</th><th>الإجمالي</th><th>الحالة</th><th>إجراء</th></tr></thead>
-<tbody id="ordersList"></tbody>
-</table>
-</div>
-<p class="empty">الطلبات الحقيقية تحتاج ربط الموقع بقاعدة بيانات مشتركة.</p>
-</section>
-
-<section class="page" id="customers">
-<div class="sectionhead"><h3>إدارة العملاء</h3></div>
-<div class="tablewrap">
-<table>
-<thead><tr><th>اسم العميل</th><th>رقم الهاتف</th><th>عدد الطلبات</th></tr></thead>
-<tbody id="customerList"></tbody>
-</table>
-</div>
-</section>
-
-<section class="page" id="offers">
-<div class="sectionhead"><h3>العروض والخصومات</h3></div>
-<div class="card formbox">
-<input id="offerName" placeholder="اسم العرض">
-<div class="formgrid">
-<input id="offerCode" placeholder="كود الخصم">
-<input id="offerValue" type="number" placeholder="نسبة الخصم %">
-</div>
-<button class="btn" onclick="addOffer()">إنشاء العرض</button>
-</div>
-<div class="card" id="offerList" style="margin-top:15px"></div>
-</section>
-
-<section class="page" id="branches">
-<div class="sectionhead"><h3>الفروع والتوصيل</h3></div>
-<div class="card formbox">
-<input id="branchName" placeholder="اسم الفرع">
-<input id="branchAddress" placeholder="عنوان الفرع">
-<input id="branchPhone" placeholder="رقم الهاتف">
-<input id="deliveryFee" type="number" placeholder="رسوم التوصيل بالجنيه">
-<button class="btn" onclick="addBranch()">إضافة فرع</button>
-</div>
-<div id="branchList" class="card" style="margin-top:15px"></div>
-</section>
-
-<section class="page" id="reviews">
-<div class="sectionhead"><h3>تقييمات العملاء</h3></div>
-<div class="card"><p>ستظهر تقييمات العملاء هنا بعد ربط الموقع بقاعدة البيانات.</p></div>
-</section>
-
-<section class="page" id="reports">
-<div class="sectionhead"><h3>التقارير والإحصائيات</h3></div>
-<div class="grid">
-<div class="card stat"><small>عدد المنتجات</small><strong id="rProducts">0</strong></div>
-<div class="card stat"><small>عدد الطلبات</small><strong id="rOrders">0</strong></div>
-<div class="card stat"><small>المبيعات</small><strong id="rSales">0</strong></div>
-<div class="card stat"><small>عدد العملاء</small><strong id="rCustomers">0</strong></div>
-</div>
-<button class="btn" style="margin-top:20px" onclick="exportData()">تصدير البيانات</button>
-</section>
-
-<section class="page" id="settings">
-<div class="sectionhead"><h3>إعدادات المطعم</h3></div>
-<div class="card formbox">
-<label>اسم المطعم</label>
-<input id="shopName" placeholder="اسم المطعم">
-<label>رقم واتساب الطلبات</label>
-<input id="shopPhone" placeholder="201xxxxxxxxx">
-<label>مواعيد العمل</label>
-<input id="shopHours" placeholder="من 12 ظهرًا إلى 2 صباحًا">
-<label>الحد الأدنى للطلب</label>
-<input id="minimum" type="number" placeholder="الحد الأدنى">
-<button class="btn" onclick="saveSettings()">حفظ الإعدادات</button>
-<hr style="margin:25px 0">
-<label>تغيير كلمة المرور</label>
-<input id="newPassword" type="password" placeholder="كلمة المرور الجديدة">
-<button class="btn2" onclick="changePassword()">تغيير كلمة المرور</button>
-</div>
-</section>
-</main>
-</div>
-
+<div id="notice"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const SUPABASE_URL='https://gpzmoorrhnzaqejyxwxd.supabase.co';
+const SUPABASE_KEY='sb_publishable_d64fSHf-7Iimz1h1gXJEtw_s8Y_J9x0';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
-
-function getData(key,fallback){
-try{
-const value=localStorage.getItem(key);
-return value===null?fallback:JSON.parse(value);
-}catch(e){return fallback;}
+let products=[],categories=[],orders=[],customers=[],offers=[],branches=[],reviews=[],settings={},editingId=null,currentUser=null,selectedImageFile=null;
+const money=n=>Number(n||0).toLocaleString('en-US');
+function notice(msg){$('notice').textContent=msg;$('notice').style.display='block';clearTimeout(window.noticeTimer);window.noticeTimer=setTimeout(()=>$('notice').style.display='none',3800);}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function errText(e){return e&&e.message?e.message:'حدث خطأ غير معروف';}
+async function login(){
+ const email=$('email').value.trim(),password=$('password').value;
+ if(!email||!password){$('loginError').textContent='اكتب البريد الإلكتروني وكلمة المرور';return;}
+ $('loginBtn').disabled=true;$('loginBtn').textContent='جارٍ التحقق...';$('loginError').textContent='';
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ $('loginBtn').disabled=false;$('loginBtn').textContent='دخول لوحة التحكم';
+ if(error){$('loginError').textContent='تعذر تسجيل الدخول: '+errText(error);return;}
+ const check=await db.from('pizza_admins').select('user_id').eq('user_id',data.user.id).maybeSingle();
+ if(check.error||!check.data){await db.auth.signOut();$('loginError').textContent='هذا الحساب ليس لديه صلاحية إدارة المطعم.';return;}
+ currentUser=data.user;$('login').style.display='none';$('app').style.display='block';await loadAll();
 }
-
-function saveData(key,value){
-localStorage.setItem(key,JSON.stringify(value));
+$('password').addEventListener('keydown',e=>{if(e.key==='Enter')login();});
+async function logout(){await db.auth.signOut();currentUser=null;$('app').style.display='none';$('login').style.display='grid';$('password').value='';}
+function toggleMenu(){$('sidebar').classList.toggle('open');}
+function showPage(id,button){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');const titles={home:'الرئيسية',products:'إدارة المنتجات',categories:'إدارة الأقسام',orders:'الطلبات',customers:'العملاء',offers:'العروض والخصومات',branches:'الفروع والتوصيل',reviews:'التقييمات',reports:'التقارير',settings:'إعدادات المطعم'};$('pageTitle').textContent=titles[id]||'الرئيسية';$('sidebar').classList.remove('open');}
+async function loadAll(){
+ notice('جارٍ تحميل بيانات المطعم من قاعدة البيانات...');
+ const names=['pizza_products','pizza_categories','pizza_orders','pizza_customers','pizza_offers','pizza_branches','pizza_reviews'];
+ const results=await Promise.all(names.map(n=>db.from(n).select('*').order('created_at',{ascending:false})));
+ for(let j=0;j<results.length;j++){if(results[j].error){notice('تعذر تحميل '+names[j]+': '+errText(results[j].error));return;}}
+ products=results[0].data||[];categories=results[1].data||[];orders=results[2].data||[];customers=results[3].data||[];offers=results[4].data||[];branches=results[5].data||[];reviews=results[6].data||[];
+ const st=await db.from('pizza_settings').select('value').eq('key','restaurant_config').maybeSingle();if(st.error){notice('تعذر تحميل الإعدادات: '+errText(st.error));return;}settings=st.data?.value||{};
+ renderAll();notice('تم تحديث بيانات لوحة التحكم بنجاح.');
 }
-
-let password=getData('pizza_admin_password','123456');
-let products=getData('pizza_products',[]);
-let categories=getData('pizza_categories',['بيتزا','بيتزا شرقي','مقبلات','مشروبات','حلويات']);
-let orders=getData('pizza_orders',[]);
-let customers=getData('pizza_customers',[]);
-let offers=getData('pizza_offers',[]);
-let branches=getData('pizza_branches',[]);
-let selectedCategory='الكل';
-let editing=-1;
-let selectedImage='';
-
-function login(){
-if($('password').value===password){
-$('login').style.display='none';
-$('app').style.display='block';
-refresh();
-}else{
-$('loginError').textContent='كلمة المرور غير صحيحة';
+function renderAll(){
+ const sales=orders.filter(o=>o.status!=='ملغي').reduce((s,o)=>s+Number(o.total||0),0);
+ $('statProducts').textContent=products.length;$('statOrders').textContent=orders.length;$('statCustomers').textContent=customers.length;$('statSales').textContent=money(sales);
+ $('rProducts').textContent=products.length;$('rOrders').textContent=orders.length;$('rCustomers').textContent=customers.length;$('rSales').textContent=money(sales);
+ $('recentOrders').innerHTML=orders.slice(0,5).map(o=>'<tr><td>'+esc(o.order_number)+'</td><td>'+esc(o.customer_name)+'</td><td>'+esc(o.phone)+'</td><td>'+money(o.total)+' ج</td><td>'+esc(o.status)+'</td></tr>').join('')||'<tr><td colspan="5" class="empty">لا توجد طلبات بعد</td></tr>';
+ renderProducts();renderCategories();renderOrders();renderCustomers();renderOffers();renderBranches();renderReviews();fillCategories();
+ $('shopName').value=settings.name||'PIZZA HOUSE';$('shopPhone').value=settings.phone||'';$('shopHours').value=settings.hours||'';$('minimum').value=settings.minimum||'';
 }
+function fillCategories(){$('pCategory').innerHTML=categories.map(c=>'<option value="'+esc(c.name)+'">'+esc(c.name)+'</option>').join('');}
+function renderProducts(){$('productList').innerHTML=products.map(p=>'<div class="card product"><img src="'+esc(p.image_url||'')+'" alt="صورة المنتج"><h4>'+esc(p.name)+'</h4><p>'+esc(p.category)+'</p><p>'+esc(p.description)+'</p><div class="price">'+money(p.price)+' جنيه</div><div class="actions"><button class="btn2" onclick="openProductForm(\''+p.id+'\')">تعديل</button><button class="btn2 danger" onclick="deleteProduct(\''+p.id+'\')">حذف</button></div></div>').join('')||'<div class="empty">لا توجد منتجات</div>';}
+function openProductForm(id){editingId=id||null;selectedImageFile=null;const p=products.find(x=>x.id===id);$('productForm').style.display='block';$('formTitle').textContent=p?'تعديل المنتج':'إضافة منتج جديد';$('pName').value=p?.name||'';$('pPrice').value=p?.price??'';$('pDesc').value=p?.description||'';$('pImage').value='';$('pImageUrl').value=p?.image_url||'';fillCategories();if(p)$('pCategory').value=p.category;$('productForm').scrollIntoView({behavior:'smooth'});}
+function closeProductForm(){$('productForm').style.display='none';editingId=null;selectedImageFile=null;}
+$('pImage').addEventListener('change',e=>{selectedImageFile=e.target.files[0]||null;});
+async function saveProduct(){
+ const name=$('pName').value.trim(),price=Number($('pPrice').value),category=$('pCategory').value;
+ if(!name||!Number.isFinite(price)||price<0||!category){notice('اكتب اسم المنتج والسعر واختر القسم.');return;}
+ let image_url=$('pImageUrl').value.trim();
+ if(selectedImageFile){
+  if(selectedImageFile.size>4*1024*1024){notice('حجم الصورة يجب ألا يتجاوز 4 ميجابايت.');return;}
+  const ext=(selectedImageFile.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
+  const path='products/'+Date.now()+'-'+Math.random().toString(36).slice(2,9)+'.'+ext;
+  const up=await db.storage.from('pizza-products').upload(path,selectedImageFile,{upsert:false,contentType:selectedImageFile.type||'image/jpeg'});
+  if(up.error){notice('تعذر رفع الصورة: '+errText(up.error));return;}
+  image_url=db.storage.from('pizza-products').getPublicUrl(path).data.publicUrl;
+ }
+ const row={name,price,category,description:$('pDesc').value.trim(),image_url:image_url||null};
+ const res=editingId?await db.from('pizza_products').update(row).eq('id',editingId):await db.from('pizza_products').insert(row);
+ if(res.error){notice('تعذر حفظ المنتج: '+errText(res.error));return;}
+ closeProductForm();await loadAll();
 }
-
-$('password').addEventListener('keydown',e=>{
-if(e.key==='Enter')login();
-});
-
-function logout(){
-$('app').style.display='none';
-$('login').style.display='grid';
-$('password').value='';
-}
-
-function toggleMenu(){
-$('sidebar').classList.toggle('open');
-}
-
-function showPage(id,button){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-$(id).classList.add('active');
-document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
-if(button)button.classList.add('active');
-const titles={
-home:'الرئيسية',products:'إدارة المنتجات',categories:'إدارة الأقسام',
-orders:'الطلبات',customers:'العملاء',offers:'العروض والخصومات',
-branches:'الفروع والتوصيل',reviews:'التقييمات',reports:'التقارير',settings:'إعدادات المطعم'
-};
-$('pageTitle').textContent=titles[id]||'الرئيسية';
-$('sidebar').classList.remove('open');
-}
-
-function esc(value){
-return String(value??'').replace(/[&<>"']/g,c=>({
-'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-}[c]));
-}
-
-function refresh(){
-products=getData('pizza_products',[]);
-categories=getData('pizza_categories',['بيتزا','بيتزا شرقي','مقبلات','مشروبات','حلويات']);
-orders=getData('pizza_orders',[]);
-customers=getData('pizza_customers',[]);
-offers=getData('pizza_offers',[]);
-branches=getData('pizza_branches',[]);
-const sales=orders.reduce((sum,o)=>sum+Number(o.total||0),0);
-$('statProducts').textContent=products.length;
-$('statOrders').textContent=orders.length;
-$('statCustomers').textContent=customers.length;
-$('statSales').textContent=sales.toLocaleString('en-US');
-$('rProducts').textContent=products.length;
-$('rOrders').textContent=orders.length;
-$('rCustomers').textContent=customers.length;
-$('rSales').textContent=sales;
-$('recentOrders').innerHTML=orders.slice(-5).reverse().map(o=>`
-<tr><td>${esc(o.id)}</td><td>${esc(o.name)}</td><td>${Number(o.total||0)} ج</td><td><span class="badge">${esc(o.status||'جديد')}</span></td></tr>
-`).join('')||'<tr><td colspan="4">لا توجد طلبات مسجلة</td></tr>';
-renderProducts();renderCategories();renderOrders();renderCustomers();renderOffers();renderBranches();fillCategories();
-}
-
-function fillCategories(){
-$('pCategory').innerHTML=categories.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
-}
-function filterProducts(category){selectedCategory=category;renderProducts();}
-function renderProducts(){
-const filters=['الكل',...categories];
-$('productFilters').innerHTML=filters.map(c=>`
-<button class="${selectedCategory===c?'active':''}" onclick="filterProducts('${esc(c).replace(/'/g,"&#39;")}')">${esc(c)}</button>
-`).join('');
-const shown=selectedCategory==='الكل'?products:products.filter(p=>p.category===selectedCategory);
-$('productList').innerHTML=shown.map(p=>{
-const i=products.indexOf(p);
-return `
-<div class="card product">
-<img src="${esc(p.image||'')}" alt="صورة المنتج">
-<h4>${esc(p.name)}</h4><p>${esc(p.category)}</p><p>${esc(p.desc)}</p>
-<div class="price">${Number(p.price)} جنيه</div>
-<div class="actions"><button class="btn2" onclick="openProductForm(${i})">تعديل</button><button class="btn2 danger" onclick="deleteProduct(${i})">حذف</button></div>
-</div>`;
-}).join('')||'<div class="empty">لا توجد منتجات في هذا القسم.</div>';
-}
-function openProductForm(index=-1){
-editing=index;selectedImage=index>=0?products[index].image||'':'';
-$('productForm').style.display='block';
-$('formTitle').textContent=index<0?'إضافة منتج جديد':'تعديل المنتج';
-$('pName').value=index>=0?products[index].name:'';
-$('pPrice').value=index>=0?products[index].price:'';
-$('pDesc').value=index>=0?products[index].desc:'';
-$('pImage').value='';fillCategories();
-if(index>=0)$('pCategory').value=products[index].category;
-$('productForm').scrollIntoView({behavior:'smooth'});
-}
-function closeProductForm(){$('productForm').style.display='none';editing=-1;selectedImage='';}
-$('pImage').addEventListener('change',e=>{
-const file=e.target.files[0];if(!file)return;
-if(file.size>1500000){alert('اختر صورة أصغر من 1.5 ميجابايت');e.target.value='';return;}
-const reader=new FileReader();reader.onload=()=>{selectedImage=reader.result;};reader.readAsDataURL(file);
-});
-function saveProduct(){
-const name=$('pName').value.trim(),price=Number($('pPrice').value);
-if(!name||price<=0){alert('اكتب اسم المنتج والسعر بشكل صحيح');return;}
-if(!selectedImage&&editing<0){alert('اختر صورة للمنتج');return;}
-const item={name,price,category:$('pCategory').value,desc:$('pDesc').value.trim(),image:selectedImage};
-if(editing>=0)products[editing]=item;else products.push(item);
-saveData('pizza_products',products);closeProductForm();refresh();alert('تم حفظ المنتج بنجاح');
-}
-function deleteProduct(index){if(confirm('هل تريد حذف المنتج؟')){products.splice(index,1);saveData('pizza_products',products);refresh();}}
-function addCategory(){
-const name=$('catName').value.trim();if(!name)return;
-if(categories.includes(name)){alert('القسم موجود بالفعل');return;}
-categories.push(name);saveData('pizza_categories',categories);$('catName').value='';refresh();
-}
-function renderCategories(){
-$('categoryList').innerHTML=categories.map((c,i)=>`
-<p style="display:flex;justify-content:space-between;align-items:center"><span>📂 ${esc(c)} — ${products.filter(p=>p.category===c).length} منتج</span><button class="btn2 danger" onclick="deleteCategory(${i})">حذف</button></p>
-`).join('')||'لا توجد أقسام';
-}
-function deleteCategory(index){
-const name=categories[index];
-if(products.some(p=>p.category===name)){alert('لا يمكن حذف قسم يحتوي على منتجات. انقل المنتجات إلى قسم آخر أولًا.');return;}
-if(confirm('هل تريد حذف القسم؟')){categories.splice(index,1);saveData('pizza_categories',categories);if(selectedCategory===name)selectedCategory='الكل';refresh();}
-}
-function renderOrders(){
-$('ordersList').innerHTML=orders.map((o,i)=>`
-<tr><td>${esc(o.id)}</td><td>${esc(o.name)}</td><td>${esc(o.phone)}</td><td>${esc(o.address)}</td><td>${Number(o.total||0)} ج</td>
-<td><select onchange="changeOrder(${i},this.value)">${['جديد','قيد التجهيز','جاهز','تم التسليم','ملغي'].map(s=>`<option value="${s}" ${o.status===s?'selected':''}>${s}</option>`).join('')}</select></td>
-<td><button class="btn2 danger" onclick="deleteOrder(${i})">حذف</button></td></tr>
-`).join('')||'<tr><td colspan="7">لا توجد طلبات</td></tr>';
-}
-function changeOrder(index,status){orders[index].status=status;saveData('pizza_orders',orders);refresh();}
-function deleteOrder(index){if(confirm('هل تريد حذف الطلب؟')){orders.splice(index,1);saveData('pizza_orders',orders);refresh();}}
-function renderCustomers(){
-$('customerList').innerHTML=customers.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.phone)}</td><td>${Number(c.count||0)}</td></tr>`).join('')||'<tr><td colspan="3">لا توجد بيانات عملاء</td></tr>';
-}
-function addOffer(){
-const name=$('offerName').value.trim(),code=$('offerCode').value.trim(),value=Number($('offerValue').value);
-if(!name||!code||value<=0||value>100){alert('أدخل بيانات العرض بشكل صحيح');return;}
-offers.push({name,code,value});saveData('pizza_offers',offers);$('offerName').value='';$('offerCode').value='';$('offerValue').value='';refresh();
-}
-function renderOffers(){
-$('offerList').innerHTML=offers.map((o,i)=>`<p>🎁 ${esc(o.name)} — الكود: ${esc(o.code)} — خصم ${Number(o.value)}% <button class="btn2 danger" onclick="deleteOffer(${i})">حذف</button></p>`).join('')||'لا توجد عروض';
-}
-function deleteOffer(index){offers.splice(index,1);saveData('pizza_offers',offers);refresh();}
-function addBranch(){
-const name=$('branchName').value.trim(),address=$('branchAddress').value.trim(),phone=$('branchPhone').value.trim(),fee=Number($('deliveryFee').value);
-if(!name||!address){alert('أدخل اسم الفرع والعنوان');return;}
-branches.push({name,address,phone,fee});saveData('pizza_branches',branches);
-$('branchName').value='';$('branchAddress').value='';$('branchPhone').value='';$('deliveryFee').value='';refresh();
-}
-function renderBranches(){
-$('branchList').innerHTML=branches.map((b,i)=>`<p>📍 <b>${esc(b.name)}</b><br>${esc(b.address)}<br>${esc(b.phone)} — التوصيل: ${Number(b.fee)} جنيه <button class="btn2 danger" onclick="deleteBranch(${i})">حذف</button></p>`).join('')||'لم تتم إضافة فروع';
-}
-function deleteBranch(index){branches.splice(index,1);saveData('pizza_branches',branches);refresh();}
-function saveSettings(){
-saveData('pizza_settings',{name:$('shopName').value,phone:$('shopPhone').value,hours:$('shopHours').value,minimum:$('minimum').value});
-alert('تم حفظ الإعدادات محليًا');
-}
-function changePassword(){
-const newPass=$('newPassword').value;
-if(newPass.length<4){alert('كلمة المرور يجب أن تكون 4 أحرف على الأقل');return;}
-password=newPass;saveData('pizza_admin_password',newPass);$('newPassword').value='';alert('تم تغيير كلمة المرور');
-}
-function exportData(){
-const data={products,categories,orders,customers,offers,branches};
-const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
-const url=URL.createObjectURL(blob),link=document.createElement('a');
-link.href=url;link.download='pizza-house-data.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-const settings=getData('pizza_settings',{});
-$('shopName').value=settings.name||'PIZZA HOUSE';
-$('shopPhone').value=settings.phone||'';
-$('shopHours').value=settings.hours||'';
-$('minimum').value=settings.minimum||'';
+async function deleteProduct(id){if(!confirm('هل تريد حذف المنتج من قاعدة البيانات؟'))return;const r=await db.from('pizza_products').delete().eq('id',id);if(r.error){notice('تعذر حذف المنتج: '+errText(r.error));return;}await loadAll();}
+function renderCategories(){$('categoryList').innerHTML=categories.map(c=>'<p style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span>📂 '+esc(c.name)+' — '+products.filter(p=>p.category===c.name).length+' منتج</span><button class="btn2 danger" onclick="deleteCategory(\''+c.id+'\')">حذف</button></p>').join('')||'لا توجد أقسام';}
+async function addCategory(){const name=$('catName').value.trim();if(!name)return;if(categories.some(c=>c.name===name)){notice('القسم موجود بالفعل');return;}const r=await db.from('pizza_categories').insert({name,sort_order:categories.length,is_active:true});if(r.error){notice('تعذر إضافة القسم: '+errText(r.error));return;}$('catName').value='';await loadAll();}
+async function deleteCategory(id){const c=categories.find(x=>x.id===id);if(products.some(p=>p.category===c?.name)){notice('لا يمكن حذف قسم يحتوي على منتجات. غيّر قسم المنتجات أولاً.');return;}if(!confirm('حذف هذا القسم؟'))return;const r=await db.from('pizza_categories').delete().eq('id',id);if(r.error){notice('تعذر حذف القسم: '+errText(r.error));return;}await loadAll();}
+function orderItems(o){return (o.items||[]).map(x=>esc(x.name)+' × '+Number(x.quantity||1)).join('، ');}
+function renderOrders(){$('ordersList').innerHTML=orders.map(o=>'<tr><td>'+esc(o.order_number)+'</td><td>'+esc(o.customer_name)+'</td><td>'+esc(o.phone)+'</td><td>'+esc(o.address)+'</td><td>'+orderItems(o)+'</td><td>'+money(o.total)+' ج</td><td><select onchange="changeOrder(\''+o.id+'\',this.value)">'+['جديد','قيد التجهيز','جاهز','تم التسليم','ملغي'].map(s=>'<option '+(o.status===s?'selected':'')+'>'+s+'</option>').join('')+'</select></td><td><button class="btn2 danger" onclick="deleteOrder(\''+o.id+'\')">حذف</button></td></tr>').join('')||'<tr><td colspan="8" class="empty">لا توجد طلبات</td></tr>';}
+async function changeOrder(id,status){const r=await db.from('pizza_orders').update({status}).eq('id',id);if(r.error){notice('تعذر تحديث الطلب: '+errText(r.error));return;}await loadAll();}
+async function deleteOrder(id){if(!confirm('حذف الطلب نهائياً؟'))return;const r=await db.from('pizza_orders').delete().eq('id',id);if(r.error){notice('تعذر حذف الطلب: '+errText(r.error));return;}await loadAll();}
+function renderCustomers(){$('customerList').innerHTML=customers.map(c=>'<tr><td>'+esc(c.name)+'</td><td>'+esc(c.phone)+'</td><td>'+Number(c.orders_count||0)+'</td><td>'+money(c.total_spent)+' ج</td></tr>').join('')||'<tr><td colspan="4" class="empty">لا توجد بيانات عملاء</td></tr>';}
+async function addOffer(){const name=$('offerName').value.trim(),code=$('offerCode').value.trim(),discount_percent=Number($('offerValue').value);if(!name||!code||discount_percent<=0||discount_percent>100){notice('أدخل بيانات العرض بشكل صحيح');return;}const r=await db.from('pizza_offers').insert({name,code,discount_percent,is_active:true});if(r.error){notice('تعذر إنشاء العرض: '+errText(r.error));return;}$('offerName').value='';$('offerCode').value='';$('offerValue').value='';await loadAll();}
+function renderOffers(){$('offerList').innerHTML=offers.map(o=>'<p style="padding:8px 0">🎁 '+esc(o.name)+' — الكود: '+esc(o.code)+' — خصم '+Number(o.discount_percent)+'% <button class="btn2 danger" onclick="deleteOffer(\''+o.id+'\')">حذف</button></p>').join('')||'لا توجد عروض';}
+async function deleteOffer(id){if(!confirm('حذف العرض؟'))return;const r=await db.from('pizza_offers').delete().eq('id',id);if(r.error){notice('تعذر حذف العرض: '+errText(r.error));return;}await loadAll();}
+async function addBranch(){const name=$('branchName').value.trim(),address=$('branchAddress').value.trim(),phone=$('branchPhone').value.trim(),delivery_fee=Number($('deliveryFee').value||0);if(!name||!address||delivery_fee<0){notice('أدخل اسم الفرع والعنوان ورسوم توصيل صحيحة');return;}const r=await db.from('pizza_branches').insert({name,address,phone,delivery_fee,is_active:true});if(r.error){notice('تعذر إضافة الفرع: '+errText(r.error));return;}['branchName','branchAddress','branchPhone','deliveryFee'].forEach(id=>$(id).value='');await loadAll();}
+function renderBranches(){$('branchList').innerHTML=branches.map(b=>'<p style="padding:8px 0">📍 <b>'+esc(b.name)+'</b><br>'+esc(b.address)+'<br>'+esc(b.phone)+' — التوصيل: '+money(b.delivery_fee)+' جنيه <button class="btn2 danger" onclick="deleteBranch(\''+b.id+'\')">حذف</button></p>').join('')||'لم تتم إضافة فروع';}
+async function deleteBranch(id){if(!confirm('حذف الفرع؟'))return;const r=await db.from('pizza_branches').delete().eq('id',id);if(r.error){notice('تعذر حذف الفرع: '+errText(r.error));return;}await loadAll();}
+function renderReviews(){$('reviewsList').innerHTML=reviews.map(r=>'<tr><td>'+esc(r.customer_name)+'</td><td>'+Number(r.rating)+' / 5</td><td>'+esc(r.comment)+'</td><td>'+(r.is_approved?'منشور':'معلق')+'</td><td><button class="btn2" onclick="approveReview(\''+r.id+'\','+(!r.is_approved)+')">'+(r.is_approved?'إخفاء':'موافقة')+'</button> <button class="btn2 danger" onclick="deleteReview(\''+r.id+'\')">حذف</button></td></tr>').join('')||'<tr><td colspan="5" class="empty">لا توجد تقييمات</td></tr>';}
+async function approveReview(id,is_approved){const r=await db.from('pizza_reviews').update({is_approved}).eq('id',id);if(r.error){notice('تعذر تحديث التقييم: '+errText(r.error));return;}await loadAll();}
+async function deleteReview(id){if(!confirm('حذف التقييم؟'))return;const r=await db.from('pizza_reviews').delete().eq('id',id);if(r.error){notice('تعذر حذف التقييم: '+errText(r.error));return;}await loadAll();}
+async function saveSettings(){settings={name:$('shopName').value.trim(),phone:$('shopPhone').value.trim(),hours:$('shopHours').value.trim(),minimum:$('minimum').value};const r=await db.from('pizza_settings').upsert({key:'restaurant_config',value:settings,updated_at:new Date().toISOString()},{onConflict:'key'});if(r.error){notice('تعذر حفظ الإعدادات: '+errText(r.error));return;}notice('تم حفظ إعدادات المطعم في قاعدة البيانات.');}
+async function changePassword(){const password=$('newPassword').value;if(password.length<8){notice('اجعل كلمة المرور 8 أحرف على الأقل.');return;}const r=await db.auth.updateUser({password});if(r.error){notice('تعذر تغيير كلمة المرور: '+errText(r.error));return;}$('newPassword').value='';notice('تم تغيير كلمة مرور حساب الأدمن.');}
+function exportData(){const data={products,categories,orders,customers,offers,branches,reviews,settings};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='pizza-house-backup.json';a.click();URL.revokeObjectURL(url);}
+(async function restoreSession(){const {data}=await db.auth.getSession();if(!data.session)return;const user=data.session.user;const check=await db.from('pizza_admins').select('user_id').eq('user_id',user.id).maybeSingle();if(check.data){currentUser=user;$('login').style.display='none';$('app').style.display='block';await loadAll();}else{await db.auth.signOut();}})();
 </script>
-</body>
-</html>
+</body></html>
